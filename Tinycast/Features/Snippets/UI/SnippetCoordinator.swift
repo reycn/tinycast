@@ -219,7 +219,6 @@ final class SnippetCoordinator {
         AppLauncher.showInFinder(record.fileURL)
     }
 
-    /// The pin lives in the file's frontmatter, so it follows the snippet wherever the file goes.
     func toggleSnippetPinned(id: StoredSnippet.ID) async {
         guard settings.snippetsEnabled, var record = store.record(id: id) else { return }
         record.snippet.isPinned.toggle()
@@ -229,7 +228,12 @@ final class SnippetCoordinator {
             await core.showNotice(
                 title: String(localized: "Couldn’t Save the Change"),
                 message: error.localizedDescription, symbol: "pin", tone: .danger)
+            return
         }
+        guard palette.mode == .snippets,
+            let index = store.browserRows(matching: palette.query).firstIndex(where: { $0.id == id })
+        else { return }
+        palette.selection = index
     }
 
     func deleteSnippet(id: StoredSnippet.ID) async {
@@ -293,20 +297,23 @@ final class SnippetCoordinator {
         expandSnippet(id: id, target: target)
     }
 
-    /// The browser's ⌘↵: the expansion lands on the clipboard, unmarked, so history keeps it.
+    func performFromPalette(_ action: SnippetDefaultAction, id: StoredSnippet.ID) {
+        switch action {
+        case .paste: expandSnippetFromPalette(id: id)
+        case .copy: copySnippetFromPalette(id: id)
+        }
+    }
+
+    /// Unmarked, so the expansion enters clipboard history like any other copy.
     func copySnippetFromPalette(id: StoredSnippet.ID) {
         let target = windowController.previousTarget
-        paletteCoordinator.hidePalette(restoreFocus: target?.ownEditor != nil)
+        paletteCoordinator.hidePalette()
         let records = store.snippets
         guard let record = records.first(where: { $0.id == id }) else { return }
         let context = injector.captureExpansionContext(
             target: target,
             clipboardHistory: clipboardHistoryForExpansion())
         let result = SnippetTemplateEngine.expand(record, snippets: records, context: context)
-        let copy: @MainActor (SnippetTemplateEngine.ExpansionResult) -> Void = { [weak self] result in
-            Paster.copyPlainText(result.text)
-            self?.showMessage(String(localized: "Copied \(record.snippet.name)"), .success)
-        }
         guard result.missingArguments.isEmpty else {
             promptSnippetArguments(
                 record: record,
@@ -314,10 +321,19 @@ final class SnippetCoordinator {
                 context: context,
                 missingArgs: result.missingArguments,
                 onCancel: { target?.restoreFocus() },
-                onExpanded: copy)
+                onExpanded: { [weak self] result in
+                    self?.copy(result, of: record)
+                    target?.restoreFocus()
+                })
             return
         }
-        copy(result)
+        copy(result, of: record)
+    }
+
+    private func copy(_ result: SnippetTemplateEngine.ExpansionResult, of record: StoredSnippet) {
+        Paster.copyPlainText(result.text)
+        guard record.snippet.showsConfirmation else { return }
+        showMessage(String(localized: "Copied \(record.snippet.name)"), .success)
     }
 
     /// A shortcut lands where the caret is; over the palette, that's what the palette covered.

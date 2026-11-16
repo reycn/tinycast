@@ -25,6 +25,22 @@ struct Snippet: Sendable, Hashable {
     }
 }
 
+enum SnippetDefaultAction: String, CaseIterable, Identifiable, Sendable {
+    case paste
+    case copy
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .paste: String(localized: "Paste")
+        case .copy: String(localized: "Copy to Clipboard")
+        }
+    }
+
+    var alternate: Self { self == .paste ? .copy : .paste }
+}
+
 /// Fingerprint of a snippet file's bytes, detecting an external edit before a save or delete.
 struct SnippetSourceRevision: Sendable, Hashable {
     private let value: String

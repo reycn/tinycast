@@ -89,7 +89,7 @@ struct SnippetMarkdownSerializer {
         }
         lines.append("enabled: \(snippet.isEnabled)")
         lines.append("show_confirmation: \(snippet.showsConfirmation)")
-        // Written only when set, so pinning nothing leaves every existing file byte-identical.
+        // Only when set, so an unpinned snippet's file stays byte-identical.
         if snippet.isPinned { lines.append("pinned: true") }
         lines.append("---")
         return lines.joined(separator: "\n") + "\n" + snippet.text
