@@ -1284,6 +1284,12 @@ struct RootPaletteView: View {
         case .some(.upArrow) where navigationModifiers.isEmpty:
             moveMenu(-1)
             return true
+        case .some(.downArrow) where navigationModifiers == .command && openMenu == .actions:
+            jumpToMenuEdge(isLast: true)
+            return true
+        case .some(.upArrow) where navigationModifiers == .command && openMenu == .actions:
+            jumpToMenuEdge(isLast: false)
+            return true
         case .some(.carriageReturn), .some(.enter):
             let screen = screen
             let selection = selection(in: screen)
@@ -1455,6 +1461,17 @@ struct RootPaletteView: View {
             }
             row += delta
         }
+    }
+
+    private func jumpToMenuEdge(isLast: Bool) {
+        guard let content = menuContent else { return }
+        let rows = 0..<content.rowCount
+        let target = isLast
+            ? rows.last(where: content.isSelectable)
+            : rows.first(where: content.isSelectable)
+        guard let target else { return }
+        menuSelection = target
+        vm.requestMenuSelectionReveal(row: target, isLast: isLast)
     }
 
     private func activateMenuItem(_ index: Int) {

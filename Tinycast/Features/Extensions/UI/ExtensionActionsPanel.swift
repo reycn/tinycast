@@ -147,6 +147,10 @@ struct ExtensionActionsPanel: View {
                 // No anchor: reveal the row, never re-centre the list around it.
                 proxy.scrollTo(selection)
             }
+            .onChange(of: palette.menuRevealRequest) { _, request in
+                guard let request, items.indices.contains(request.row) else { return }
+                proxy.scrollTo(request.row, anchor: request.isLast ? .bottom : .top)
+            }
         }
     }
 

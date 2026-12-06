@@ -10,6 +10,12 @@ struct PaletteFrame: Equatable {
 @MainActor
 @Observable
 final class PaletteState {
+    struct MenuRevealRequest: Equatable {
+        let row: Int
+        let isLast: Bool
+        private let id = UUID()
+    }
+
     var mode: PaletteMode = .launcher { didSet { restoredSelection = nil } }
     /// The screens below `mode`, innermost last: a summon starts a new one, navigating pushes on.
     private(set) var backStack: [PaletteFrame] = []
@@ -79,6 +85,7 @@ final class PaletteState {
     @ObservationIgnored var onMenuOpenChanged: ((Bool) -> Void)?
     /// A fresh presentation resets a long popover to the row it opens with.
     private(set) var menuPresentationToken = UUID()
+    private(set) var menuRevealRequest: MenuRevealRequest?
 
     func noteVisible(_ visible: Bool) {
         isVisible = visible
@@ -168,6 +175,10 @@ final class PaletteState {
 
     func noteMenuPresentation() {
         menuPresentationToken = UUID()
+    }
+
+    func requestMenuSelectionReveal(row: Int, isLast: Bool) {
+        menuRevealRequest = MenuRevealRequest(row: row, isLast: isLast)
     }
 
     func rewriteQuery(_ text: String) {

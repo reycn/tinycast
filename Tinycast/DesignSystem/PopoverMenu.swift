@@ -262,6 +262,10 @@ struct PopoverMenu: View {
                 guard !byPointer else { return }
                 proxy.scrollTo(selection)
             }
+            .onChange(of: palette.menuRevealRequest) { _, request in
+                guard let request, items.indices.contains(request.row) else { return }
+                proxy.scrollTo(request.row, anchor: request.isLast ? .bottom : .top)
+            }
         }
     }
 

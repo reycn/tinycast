@@ -487,6 +487,9 @@ prefs, caches, TCC grants and login item, so this cannot disturb an installed co
   the palette query; sections survive filtering, **No Results** is centred, and no dissolve covers the
   last row. The native caret blinks; mouse drag and ⌘A select text; ←/→ move through it; ↑/↓ still
   move the menu highlight. Escape clears a non-empty query, then closes the menu on the next press
+- In Actions, ⌘↑ and ⌘↓ reveal and highlight the first and last selectable results. Repeat with a
+  search query and with no results. Scroll an already-selected end row out of view and press the
+  same shortcut to reveal it again. The query stays put, and neither shortcut runs an action
 - The bottom-left app menu also searches from its bottom band; every header menu (including Emoji
   categories, File Search filters and extension dropdowns) searches from its top band
 - The app menu opens at the ⌘K Actions menu's height with Check for Updates and Changelog, a
