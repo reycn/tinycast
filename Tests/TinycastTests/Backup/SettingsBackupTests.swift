@@ -33,11 +33,18 @@ struct SettingsBackupTests {
 
     @Test(arguments: [
         AppSettingsKey.snippetsEnabled, .extensionsEnabled, .calendarEnabled, .autoJoinMeetings,
-        .cameraPreview, .quickActionsEnabled, .allowedDeepLinks
+        .cameraPreview, .quickActionsEnabled, .allowedDeepLinks, .autoQuitBundleIDs
     ])
     func capabilityGrantsStayOutOfBackups(_ key: AppSettingsKey) {
         #expect(SettingsBackupCoverage.deliberatelyExcluded[key.rawValue] != nil)
         #expect(!SettingsBackupCoverage.mirrored.values.contains(key))
+    }
+
+    @Test func forgedAutoQuitApprovalsAreDroppedFromBackupPayloads() throws {
+        let backup = try SettingsBackup(json: Data(
+            #"{"settings":{"autoQuitBundleIDs":["com.example.App"]}}"#.utf8))
+        #expect(backup.settings != nil)
+        #expect(!String(decoding: try backup.encoded(), as: UTF8.self).contains("autoQuitBundleIDs"))
     }
 
     @Test(arguments: SettingsBackupCoverage.deliberatelyExcluded.sorted { $0.key < $1.key })

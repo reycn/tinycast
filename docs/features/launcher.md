@@ -833,6 +833,13 @@ drop hides the palette through `PaletteCoordinator.dragLanded()`.
 
 ## Quitting and restarting apps
 
+An application's ⌘K Actions menu lets you enable Auto-Quit even before you launch the app.
+The accent-colored checkmark shows when it is enabled. Tinycast checks for visible windows
+across all Spaces every 15 seconds and requests a graceful quit after five minutes in the
+background without one. Activating the app, detecting a visible window, or putting the Mac to
+sleep resets the countdown. The rule is saved by bundle ID on this Mac. If two installed
+copies share that ID, the rule applies to both and each running process has its own countdown.
+
 `RunningAppsMonitor` (live from a KVO observation of `NSWorkspace.runningApplications`) drives both the
 row's running dot and the availability of the running-only actions. It observes the list rather than
 `didTerminateApplicationNotification`, which arrives while the list still holds the quitting app, so

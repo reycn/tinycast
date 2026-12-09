@@ -25,6 +25,8 @@ struct PopoverMenuItem {
     var shortcut: String?
     /// A value the row states rather than a chord it runs — what a "Copy as" row copies.
     var detail: String?
+    var toggleState: Bool?
+    var help: String?
     var isDestructive: Bool = false
     let action: () -> Void
 
@@ -57,6 +59,15 @@ struct PopoverMenuItem {
             title: title, icon: .symbol(systemImage), isLoading: isLoading, isEnabled: isEnabled,
             sectionTitle: sectionTitle, startsSection: startsSection, shortcut: shortcut,
             isDestructive: isDestructive, action: action)
+    }
+
+    init(toggle title: String, isOn: Bool, help: String, startsSection: Bool, action: @escaping () -> Void) {
+        self.init(
+            title: title, icon: .symbol(isOn ? "checkmark.circle.fill" : "circle"),
+            startsSection: startsSection, detail: isOn ? String(localized: "On") : String(localized: "Off"),
+            action: action)
+        toggleState = isOn
+        self.help = help
     }
 }
 
@@ -371,7 +382,11 @@ private struct PopoverMenuRow: View {
                             )
                             .symbolRenderingMode(.monochrome)
                             .foregroundStyle(
-                                item.isDestructive ? Color.red : Theme.Colors.menuSymbol
+                                item.isDestructive
+                                ? Color.red
+                                : item.toggleState == true
+                                ? Color.accentColor
+                                : Theme.Colors.menuSymbol
                             )
                             .frame(width: metrics.size.menuIcon, height: metrics.size.menuIcon)
                     case .asset(let name):
@@ -400,6 +415,7 @@ private struct PopoverMenuRow: View {
                         .lineLimit(1)
                         // A notation opens with what identifies it, so the tail is what can go.
                         .truncationMode(.tail)
+                        .accessibilityHidden(item.toggleState != nil)
                 }
                 if let shortcut = item.shortcut {
                     HStack(spacing: metrics.spacing.xxs) {
@@ -424,6 +440,9 @@ private struct PopoverMenuRow: View {
         }
         .buttonStyle(.plain)
         .disabled(!item.isSelectable)
+        .help(item.help ?? "")
+        .accessibilityAddTraits(item.toggleState == nil ? [] : [.isToggle])
+        .accessibilityValue(Text(verbatim: item.detail ?? ""), isEnabled: item.toggleState != nil)
     }
 }
 

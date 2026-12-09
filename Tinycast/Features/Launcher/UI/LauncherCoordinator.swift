@@ -19,7 +19,6 @@ final class LauncherCoordinator {
     private let notesCoordinator: NotesCoordinator
     private let extensionCoordinator: ExtensionCoordinator
     private let calendarCoordinator: CalendarCoordinator
-    /// The backup commands only, which need the live stores to gather from and apply to.
     private unowned let core: AppCore
 
     init(
@@ -285,6 +284,25 @@ final class LauncherCoordinator {
     }
 
     // MARK: - Row actions
+
+    func canAutoQuit(_ entry: AppEntry) -> Bool {
+        guard entry.kind == .application, let bundleID = entry.bundleID else { return false }
+        return AppAutoQuitMonitor.canMonitor(bundleID: bundleID)
+    }
+
+    func isAutoQuitEnabled(for entry: AppEntry) -> Bool {
+        guard let bundleID = entry.bundleID else { return false }
+        return core.settings.autoQuitBundleIDs.contains(bundleID)
+    }
+
+    func toggleAutoQuit(for entry: AppEntry) {
+        guard canAutoQuit(entry), let bundleID = entry.bundleID else { return }
+        if isAutoQuitEnabled(for: entry) {
+            core.settings.autoQuitBundleIDs.removeAll { $0 == bundleID }
+        } else {
+            core.settings.autoQuitBundleIDs.append(bundleID)
+        }
+    }
 
     func resetRanking(for app: AppEntry) {
         ranking.reset(itemKey: app.preferenceKey)

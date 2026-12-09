@@ -37,6 +37,19 @@ enum AppActionsMenu {
                 PopoverMenuItem(
                     title: title, systemImage: "eye.slash", shortcut: "⇧⌘H", action: onHideFromSearch))
         }
+        if core.launcherCoordinator.canAutoQuit(app) {
+            let enabled = core.launcherCoordinator.isAutoQuitEnabled(for: app)
+            items.append(
+                PopoverMenuItem(
+                    toggle: String(localized: "Auto-Quit after 5 minutes"), isOn: enabled,
+                    help: String(
+                        localized:
+                            "Quits the app after five minutes in the background with no visible window."
+                    ), startsSection: true
+                ) {
+                    core.launcherCoordinator.toggleAutoQuit(for: app)
+                })
+        }
         if running, app.kind == .application {
             items.append(
                 PopoverMenuItem(

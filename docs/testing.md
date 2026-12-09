@@ -562,6 +562,10 @@ prefs, caches, TCC grants and login item, so this cannot disturb an installed co
 - Quit, Restart and Force Quit act on the selected copy and leave its sibling running. Restart
   waits for an app that takes a moment to exit, then reopens that copy; an app that refuses to quit
   (a save sheet left standing) stays open, and Restart relaunches nothing
+- Enable Auto-Quit in an app's ⌘K menu. Reopen the menu and check the accent indicator. Leave
+  the app in the background with a visible window for five minutes, then close its last window
+  and switch away. Only the second interval should trigger a quit request. Launch the app again,
+  turn the rule off during the countdown, and check that it stays open.
 
 ### Hotkeys
 

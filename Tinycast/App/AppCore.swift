@@ -56,6 +56,7 @@ final class AppCore {
     let frequentEmoji = FrequentEmojiStore()
     let pinnedEmoji = PinnedEmojiStore()
     let runningApps = RunningAppsMonitor()
+    private let autoQuitMonitor = AppAutoQuitMonitor()
     let palette = PaletteState()
     let fileIndexer = FileIndexer()
     @ObservationIgnored private(set) lazy var fileSearch = FileSearchSession(index: fileIndexer.index)
@@ -343,6 +344,7 @@ final class AppCore {
             NSApp.setActivationPolicy(.accessory)
             dictationAudioDucker.recover()
             load()
+            applyAutoQuitRules()
             loadHotKeys()
             pinnedEmoji.onPersistenceFailure = { [weak self] in
                 self?.showMessage(String(localized: "Couldn't save Emoji & Symbols pins"), tone: .danger)
@@ -713,6 +715,7 @@ final class AppCore {
     }
 
     func prepareForTermination() {
+        autoQuitMonitor.stop()
         if settings.dictationEnabled { dictationCoordinator.prepareForTermination() }
         settingsFile?.flush()
         cloudSyncCoordinator.flush()
@@ -805,6 +808,7 @@ final class AppCore {
     }
 
     private func observeFeatureSwitches() {
+        track({ _ = $0.autoQuitBundleIDs }, reproject: { $0.applyAutoQuitRules() })
         track(
             { _ = $0.automaticallyCheckForUpdates },
             reproject: { $0.updateCoordinator.applyAutomaticChecking() })
@@ -935,6 +939,10 @@ final class AppCore {
     /// `.system` resolves to `nil`, so AppKit follows macOS with nothing polling.
     private func applyAppearance() {
         NSApp.appearance = settings.appearance.nsAppearance
+    }
+
+    private func applyAutoQuitRules() {
+        autoQuitMonitor.update(bundleIDs: Set(settings.autoQuitBundleIDs))
     }
 
     /// A built panel keeps the behaviour it was made with, so the live ones are re-pointed.

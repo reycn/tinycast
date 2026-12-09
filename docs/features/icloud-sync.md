@@ -35,7 +35,8 @@ writes its own data.
 - **No executable and no grant crosses.** Custom commands never sync. An MCP server's trust is
   each Mac's own. A synced fallback list can turn Run Shell Command off, never on. An extension
   installs only where Extensions is on, since that switch is the consent to run third-party code.
-  Every feature switch (`*.enabled`) stays per Mac.
+  Per-app Auto Quit approvals stay on the Mac that granted them. Every feature switch (`*.enabled`)
+  stays per Mac.
 - **Secrets never sync.** AI keys, MCP credentials, extension passwords, OAuth tokens and anything
   in the Keychain stay where they are. User content travels in `encryptedValues`.
 - **A delegate callback never awaits `fetchChanges` or `sendChanges`.** CKSyncEngine traps on it.
@@ -70,8 +71,9 @@ writes its own data.
 | Always  | Favorites & Fallback Order                                                   | both lists                                                            |
 | Always  | Other Settings                                                               | every other `settings.json` key `SyncSettingScope` doesn't keep local |
 
-Never: copied files, custom commands, search ranking and frecency, credentials, and
-Mac-specific settings (feature switches, folders, language, search scopes, palette position).
+Never: copied files, custom commands, search ranking and frecency, credentials, per-app Auto Quit
+approvals, and Mac-specific settings (feature switches, folders, language, search scopes, palette
+position).
 
 ## Layout
 

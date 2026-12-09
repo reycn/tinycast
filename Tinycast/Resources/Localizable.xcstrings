@@ -28366,6 +28366,58 @@
         }
       }
     },
+    "Auto-Quit after 5 minutes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach 5 Minuten automatisch beenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar automáticamente después de 5 minutos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter automatiquement après 5 minutes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5分後に自動終了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5분 후 자동 종료"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encerrar automaticamente após 5 minutos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматически завершать через 5 минут"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 分钟后自动退出"
+          }
+        }
+      }
+    },
     "Auto-switch input source" : {
       "localizations" : {
         "de" : {
@@ -101794,6 +101846,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "退出并重新打开 Tinycast 以完成。"
+          }
+        }
+      }
+    },
+    "Quits the app after five minutes in the background with no visible window." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beendet die App nach fünf Minuten im Hintergrund, wenn kein Fenster sichtbar ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cierra la app después de cinco minutos en segundo plano si no tiene ninguna ventana visible."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitte l’app après cinq minutes en arrière-plan si aucune fenêtre n’est visible."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリがバックグラウンドにあり、表示されているウインドウがない状態で5分経つと終了します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱이 백그라운드에 있고 표시되는 윈도우가 없으면 5분 후 종료합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encerra o app após cinco minutos em segundo plano quando não há nenhuma janela visível."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершает приложение через пять минут в фоновом режиме, если видимых окон нет."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 在后台且没有可见窗口时，5 分钟后退出。"
           }
         }
       }

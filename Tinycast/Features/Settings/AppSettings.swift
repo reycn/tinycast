@@ -149,6 +149,11 @@ final class AppSettings {
         didSet { defaults.set(clipboardDisabledApps, forKey: Key.clipboardDisabledApps.rawValue) }
     }
 
+    /// Bundle IDs whose apps the user has allowed Tinycast to quit without asking again.
+    var autoQuitBundleIDs: [String] {
+        didSet { defaults.set(autoQuitBundleIDs, forKey: Key.autoQuitBundleIDs.rawValue) }
+    }
+
     /// What ↵ does on a clipboard entry; Paste takes the chord the chosen action leaves free.
     var clipboardDefaultAction: ClipboardDefaultAction {
         didSet {
@@ -742,6 +747,7 @@ final class AppSettings {
         case .clipboardRetention: adopt(\.clipboardRetention, from: stored)
         case .clipboardDefaultAction: adopt(\.clipboardDefaultAction, from: stored)
         case .clipboardDisabledApps: adopt(\.clipboardDisabledApps, from: stored)
+        case .autoQuitBundleIDs: adopt(\.autoQuitBundleIDs, from: stored)
         case .hyperKey: adopt(\.hyperKey, from: stored)
         case .hyperKeyIncludesShift: adopt(\.hyperKeyIncludesShift, from: stored)
         case .hyperKeyQuickPress: adopt(\.hyperKeyQuickPress, from: stored)
@@ -888,6 +894,7 @@ final class AppSettings {
         clipboardDisabledApps =
             defaults.stringArray(forKey: Key.clipboardDisabledApps.rawValue)
             ?? ["com.apple.keychainaccess", "com.apple.Passwords"]
+        autoQuitBundleIDs = defaults.stringArray(forKey: Key.autoQuitBundleIDs.rawValue) ?? []
         clipboardDefaultAction =
             defaults.string(forKey: Key.clipboardDefaultAction.rawValue)
             .flatMap(ClipboardDefaultAction.init) ?? .paste

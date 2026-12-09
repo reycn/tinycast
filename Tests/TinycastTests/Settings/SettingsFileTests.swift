@@ -6,6 +6,16 @@ import Testing
 
 @MainActor
 struct SettingsFileTests {
+    @Test func autoQuitBundleIDsPersistAndDefaultEmpty() throws {
+        let scratch = try ScratchDefaults("auto-quit")
+        let first = AppSettings(defaults: scratch.defaults, domain: scratch.name)
+        #expect(first.autoQuitBundleIDs.isEmpty)
+
+        first.autoQuitBundleIDs = ["com.example.First", "com.example.Second"]
+        let second = AppSettings(defaults: scratch.defaults, domain: scratch.name)
+        #expect(second.autoQuitBundleIDs == ["com.example.First", "com.example.Second"])
+    }
+
     @Test(arguments: SettingsFileKey.allCases)
     func eachKeyHasOneSectionAndOneName(_ key: SettingsFileKey) {
         #expect(key.rawValue.split(separator: ".", omittingEmptySubsequences: false).count == 2)
@@ -34,10 +44,17 @@ struct SettingsFileTests {
     @Test(arguments: [
         "snippets.enabled", "extensions.enabled", "calendar.enabled", "calendar.autoJoinMeetings",
         "calendar.cameraPreview", "quickActions.enabled", "ai.mcpEnabled", "mcp.enabled",
-        "clipboard.textSearchEnabled", "dictation.enabled"
+        "clipboard.textSearchEnabled", "dictation.enabled", "applications.autoQuitBundleIDs"
     ])
     func capabilityGrantsHaveNoFileKey(_ path: String) {
         #expect(SettingsFileKey(rawValue: path) == nil)
+    }
+
+    @Test func forgedAutoQuitApprovalIsRejectedFromSettingsFile() throws {
+        let parsed = try SettingsFileFormat.parse(
+            Data(#"{"applications":{"autoQuitBundleIDs":["com.example.App"]}}"#.utf8))
+        #expect(parsed.values.isEmpty)
+        #expect(parsed.issues == [.unknownSetting("applications.autoQuitBundleIDs")])
     }
 
     @Test(arguments: [(SettingsFileJSON.bool(false), false), (1, nil), ("true", nil)])

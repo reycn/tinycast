@@ -236,7 +236,8 @@ struct CloudSyncTests {
     }
 
     @Test(arguments: [
-        (SyncSettingScope.launchAtLoginKey, SyncCategory?.some(.launchAtLogin)), ("future.key", nil)
+        (SyncSettingScope.launchAtLoginKey, SyncCategory?.some(.launchAtLogin)),
+        ("applications.autoQuitBundleIDs", nil), ("future.key", nil)
     ])
     func specialAndUnknownSettingsHaveTheirOwnScope(_ key: String, _ category: SyncCategory?) {
         #expect(SyncSettingScope.category(of: key) == category)
