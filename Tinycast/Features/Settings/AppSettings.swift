@@ -129,7 +129,6 @@ final class AppSettings {
         }
     }
 
-    /// Ships on, unlike every other feature switch: a launcher is expected to keep history.
     var clipboardEnabled: Bool {
         didSet { defaults.set(clipboardEnabled, forKey: Key.clipboardEnabled.rawValue) }
     }
@@ -199,6 +198,10 @@ final class AppSettings {
                 hyperKeySecureInputCompatibility,
                 forKey: Key.hyperKeySecureInputCompatibility.rawValue)
         }
+    }
+
+    var emojiEnabled: Bool {
+        didSet { defaults.set(emojiEnabled, forKey: Key.emojiEnabled.rawValue) }
     }
 
     /// Preferred skin tone applied to modifier-capable emoji at render and copy time.
@@ -752,6 +755,7 @@ final class AppSettings {
         case .hyperKeyIncludesShift: adopt(\.hyperKeyIncludesShift, from: stored)
         case .hyperKeyQuickPress: adopt(\.hyperKeyQuickPress, from: stored)
         case .hyperKeySecureInputCompatibility: adopt(\.hyperKeySecureInputCompatibility, from: stored)
+        case .emojiEnabled: adopt(\.emojiEnabled, from: stored)
         case .emojiSkinTone: adopt(\.emojiSkinTone, from: stored)
         case .emojiGridColumns: adopt(\.emojiGridColumns, from: stored)
         case .showInMenuBar: adopt(\.showInMenuBar, from: stored)
@@ -881,7 +885,6 @@ final class AppSettings {
 
     init(defaults: UserDefaults = .standard, domain: String? = Bundle.main.bundleIdentifier) {
         self.defaults = defaults
-        // The only feature switch that defaults on, so absence has to outrank a stored `false`.
         clipboardEnabled =
             defaults.object(forKey: Key.clipboardEnabled.rawValue) == nil
             || defaults.bool(forKey: Key.clipboardEnabled.rawValue)
@@ -918,6 +921,9 @@ final class AppSettings {
             ?? .none
         hyperKeySecureInputCompatibility = defaults.bool(
             forKey: Key.hyperKeySecureInputCompatibility.rawValue)
+        emojiEnabled =
+            defaults.object(forKey: Key.emojiEnabled.rawValue) == nil
+            || defaults.bool(forKey: Key.emojiEnabled.rawValue)
         emojiSkinTone =
             defaults.string(forKey: Key.emojiSkinTone.rawValue).flatMap(EmojiSkinTone.init) ?? .none
         emojiGridColumns =
