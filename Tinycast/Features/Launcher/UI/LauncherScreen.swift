@@ -346,7 +346,10 @@ struct LauncherScreen: PaletteScreen {
     }
 
     func perform(_ shortcut: PaletteShortcut, at selection: Int) -> Bool {
-        if case .favoriteSlot(let index) = shortcut { return launchFavorite(at: index) }
+        if case .favoriteSlot(let index) = shortcut {
+            return core.settings.numberShortcutsOpenItems
+                ? launchItem(at: index) : launchFavorite(at: index)
+        }
         if case .widgets = row(at: selection) {
             return shortcut == .delete || shortcut == .deleteAll || shortcut == .commandDelete
         }
@@ -445,6 +448,14 @@ struct LauncherScreen: PaletteScreen {
     private func launchFavorite(at index: Int) -> Bool {
         guard pinnedFavorites.indices.contains(index) else { return false }
         activate(at: index + entryStart)
+        return true
+    }
+
+    /// ⌘1–⌘9 with numbered items enabled opens the Nth row below any lead card.
+    private func launchItem(at index: Int) -> Bool {
+        let row = index + entryStart
+        guard index < FavoriteSlots.itemCount, rows.indices.contains(row) else { return false }
+        activate(at: row)
         return true
     }
 
@@ -583,7 +594,8 @@ struct LauncherScreen: PaletteScreen {
             },
             onDropped: { core.paletteCoordinator.dragLanded() },
             files: fileSection,
-            fallbacks: fallbackSection
+            fallbacks: fallbackSection,
+            numbersItems: core.settings.numberShortcutsOpenItems
         )
     }
 
