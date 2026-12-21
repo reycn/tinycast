@@ -94,4 +94,4 @@ Not in the issue tracker; see [`SECURITY.md`](SECURITY.md).
 
 ## License
 
-[AGPL-3.0](LICENSE). Contributions are licensed under the same terms.
+[MITNC-1.0](LICENSE). Contributions are licensed under the same terms.

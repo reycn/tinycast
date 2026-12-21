@@ -27,7 +27,7 @@ You represent that:
 ## 3. License for Contributions
 
 You agree that each Contribution you submit is licensed under the same license as the Project at the
-time of submission (currently AGPL-3.0-or-later).
+time of submission (currently LicenseRef-MITNC-1.0).
 
 To the extent needed for maintainers and users to use your Contribution in the Project, you grant the
 Tinycast maintainers and all recipients of the Project a worldwide, perpetual, non-exclusive,

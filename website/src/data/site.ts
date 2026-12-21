@@ -26,7 +26,7 @@ export const site = {
   // Shown only until the build-time release lookup resolves, and if it fails.
   fallbackVersion: "v0.19.1",
   platform: "macOS 26+",
-  license: "AGPL-3.0",
+  license: "MITNC-1.0",
   licenseUrl: "https://github.com/abue-ammar/tinycast/blob/main/LICENSE",
   community: {
     discord: "https://discord.gg/v2Eeb4QQy3",

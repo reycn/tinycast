@@ -1,6 +1,6 @@
 # Third-party notices
 
-Tinycast is licensed under the GNU Affero General Public License v3 (see [LICENSE](LICENSE)). It
+Tinycast is licensed under the MIT + NO CLAUDE License (MITNC-1.0) (see [LICENSE](LICENSE)). It
 also redistributes the third-party material recorded below, under the terms stated for each.
 
 ## Weather data

@@ -157009,54 +157009,54 @@
         }
       }
     },
-    "© 2026 Abue Ammar · Released under AGPL-3.0" : {
+    "© 2026 Abue Ammar · Released under MITNC-1.0" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "© 2026 Abue Ammar · Veröffentlicht unter AGPL-3.0"
+            "value" : "© 2026 Abue Ammar · Veröffentlicht unter MITNC-1.0"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "© 2026 Abue Ammar · Publicado bajo AGPL-3.0"
+            "value" : "© 2026 Abue Ammar · Publicado bajo MITNC-1.0"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "© 2026 Abue Ammar · Publié sous licence AGPL-3.0"
+            "value" : "© 2026 Abue Ammar · Publié sous licence MITNC-1.0"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "© 2026 Abue Ammar · AGPL-3.0で公開"
+            "value" : "© 2026 Abue Ammar · MITNC-1.0で公開"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "© 2026 Abue Ammar · AGPL-3.0 라이선스로 배포"
+            "value" : "© 2026 Abue Ammar · MITNC-1.0 라이선스로 배포"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "© 2026 Abue Ammar · Lançado sob AGPL-3.0"
+            "value" : "© 2026 Abue Ammar · Lançado sob MITNC-1.0"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "© 2026 Abue Ammar · Выпущено под лицензией AGPL-3.0"
+            "value" : "© 2026 Abue Ammar · Выпущено под лицензией MITNC-1.0"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "© 2026 Abue Ammar · 基于 AGPL-3.0 发布"
+            "value" : "© 2026 Abue Ammar · 基于 MITNC-1.0 发布"
           }
         }
       }

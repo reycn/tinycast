@@ -153,7 +153,7 @@ struct AboutView: View {
     }
 
     private var footer: some View {
-        Text("© 2026 Abue Ammar · Released under AGPL-3.0")
+        Text("© 2026 Abue Ammar · Released under MITNC-1.0")
             .font(.caption2)
             .foregroundStyle(.tertiary)
     }

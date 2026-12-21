@@ -64,7 +64,7 @@ const structuredData = {
   image: `${site.url}${ogImage.url}`,
   applicationCategory: "UtilitiesApplication",
   operatingSystem: site.platform,
-  license: "https://www.gnu.org/licenses/agpl-3.0.html",
+  license: "https://github.com/the-shop/mitnc/blob/main/LICENSE",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 };
 
