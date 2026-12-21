@@ -1342,10 +1342,10 @@ struct RootPaletteView: View {
         case .some(.upArrow) where navigationModifiers.isEmpty:
             moveMenu(-1)
             return true
-        case .some(.downArrow) where navigationModifiers == .command && openMenu == .actions:
+        case .some(.downArrow) where navigationModifiers == .command:
             jumpToMenuEdge(isLast: true)
             return true
-        case .some(.upArrow) where navigationModifiers == .command && openMenu == .actions:
+        case .some(.upArrow) where navigationModifiers == .command:
             jumpToMenuEdge(isLast: false)
             return true
         case .some(.carriageReturn), .some(.enter):

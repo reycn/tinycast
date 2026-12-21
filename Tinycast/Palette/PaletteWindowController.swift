@@ -459,9 +459,11 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
                 self.core.palette.noteEmojiGridZoom(zoom)
                 return true
             }
-            guard Self.commandCharacter(from: event) != nil else { return false }
             if self.core.palette.mode == .launcher || self.core.palette.mode == .clipboard,
-                let index = FavoriteSlots.index(forKeyCode: event.keyCode)
+                !event.isARepeat,
+                event.modifierFlags.intersection([.command, .option, .control, .shift]) == .command,
+                let index = FavoriteSlots.index(
+                    forKeyCode: event.keyCode, character: event.charactersIgnoringModifiers)
             {
                 self.core.palette.noteFavoriteSlot(index)
                 return true

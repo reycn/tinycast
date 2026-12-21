@@ -13,6 +13,10 @@ enum FavoriteSlots {
         numberRowKeyCodes.firstIndex(of: keyCode)
     }
 
+    static func index(forKeyCode keyCode: UInt16, character: String?) -> Int? {
+        index(forKeyCode: keyCode) ?? character.flatMap { digits.firstIndex(of: Character($0)) }
+    }
+
     static func digit(at index: Int) -> Character? {
         digits.indices.contains(index) ? digits[index] : nil
     }
